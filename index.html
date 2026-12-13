@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's For Dinner</title>
+  <link rel="icon" href="./images/favicon.png" />
+
+  <!-- Google Fonts (Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="./css/all.css" />
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="./css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header id="header" class="bg-white shadow-xs border-bottom border-orange-100">
+    <div class="custom-container mx-auto px-4 py-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <!-- Logo & Title -->
+        <div class="d-flex align-items-center gap-3">
+          <div class="logo-circle rounded-circle d-flex align-items-center justify-content-center shadow-custom-lg">
+            <i class="fa-solid fa-utensils text-white fs-5"></i>
+          </div>
+          <div>
+            <h1 class="site-title fw-bold text-gray-900 mb-0">What's For Dinner</h1>
+            <p class="site-subtitle text-gray-500 mb-0">Your daily meal inspiration</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="d-none d-md-flex align-items-center gap-4">
+          <button class="btn p-0 border-0 text-gray-600 hover-orange transition">
+            <i class="fa-solid fa-bookmark fs-5"></i>
+          </button>
+          <button class="btn p-0 border-0 text-gray-600 hover-orange transition">
+            <i class="fa-solid fa-clock-rotate-left fs-5"></i>
+          </button>
+          <button class="btn p-0 border-0 text-gray-600 hover-orange transition">
+            <i class="fa-solid fa-gear fs-5"></i>
+          </button>
+          <img src="./images/avatar.jpg" alt="Profile"
+            class="avatar-img rounded-circle" />
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="btn p-0 border-0 d-md-none text-gray-600 hover-orange transition"
+          type="button" data-bs-toggle="collapse" data-bs-target="#mobile-menu">
+          <i class="fa-solid fa-bars fs-3"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Menu -->
+      <div id="mobile-menu" class="collapse d-md-none mt-3 pb-3 border-top border-orange-100 pt-3">
+        <div class="d-flex flex-column gap-3">
+          <button class="btn p-0 border-0 d-flex align-items-center text-gray-600 hover-orange transition">
+            <i class="fa-solid fa-bookmark fs-5 me-3"></i>
+            <span>Saved Recipes</span>
+          </button>
+          <button class="btn p-0 border-0 d-flex align-items-center text-gray-600 hover-orange transition">
+            <i class="fa-solid fa-clock-rotate-left fs-5 me-3"></i>
+            <span>Recent</span>
+          </button>
+          <button class="btn p-0 border-0 d-flex align-items-center text-gray-600 hover-orange transition">
+            <i class="fa-solid fa-gear fs-5 me-3"></i>
+            <span>Settings</span>
+          </button>
+          <button class="btn p-0 border-0 d-flex align-items-center text-gray-600 hover-orange transition">
+            <img src="./images/avatar.jpg" alt="Profile"
+              class="avatar-img-sm rounded-circle me-3" />
+            <span>Profile</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="main-content" class="custom-container mx-auto px-4 py-4 my-2">
+    <section id="recipe-display-section"
+      class="bg-white rounded-3xl shadow-custom-xl overflow-hidden mb-4 border border-orange-100">
+      <div class="row g-0 recipe-grid-row">
+        <!-- Left Column (2/5 width = 40% on Desktop) -->
+        <div class="col-12 col-lg-5-custom recipe-img-wrapper overflow-hidden position-relative">
+          <img id="recipe-image" class="w-100 h-100 object-fit-cover"
+            src="./images/6.jpg"
+            alt="Chicken Tikka Masala" />
+
+          <!-- Top Left Rating Badge -->
+          <div class="position-absolute badge-top-left bg-white rounded-pill px-3 py-2 shadow-custom-lg">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-star text-yellow-400 rating-star"></i>
+              <span class="fw-semibold text-gray-900 rating-avg" id="rating-average">4.7</span>
+              <span class="text-gray-500 rating-qty" id="rating-quantity">(389 reviews)</span>
+            </div>
+          </div>
+
+          <!-- Bottom Floating Stats Card -->
+          <div class="position-absolute stats-bottom-card rounded-2xl p-3 p-md-4 shadow-custom-lg">
+            <div class="row g-3 text-center">
+              <div class="col-4">
+                <i class="fa-solid fa-clock text-orange-500 stat-icon mb-2"></i>
+                <p class="stat-label text-gray-500 mb-0">Prep Time</p>
+                <p class="fw-bold text-gray-900 stat-value mb-0" id="prep-time-display">20 min</p>
+              </div>
+              <div class="col-4">
+                <i class="fa-solid fa-fire-burner text-red-500 stat-icon mb-2"></i>
+                <p class="stat-label text-gray-500 mb-0">Cook Time</p>
+                <p class="fw-bold text-gray-900 stat-value mb-0" id="cook-time-display">30 min</p>
+              </div>
+              <div class="col-4">
+                <i class="fa-solid fa-users text-blue-500 stat-icon mb-2"></i>
+                <p class="stat-label text-gray-500 mb-0">Servings</p>
+                <p class="fw-bold text-gray-900 stat-value mb-0" id="servings-display">4 people</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (3/5 width = 60% on Desktop) -->
+        <div class="col-12 col-lg-7-custom recipe-content-col h-100 overflow-y-auto">
+          <!-- Header Info & Bookmark/Share -->
+          <div class="d-flex flex-column flex-md-row gap-4 align-items-start justify-content-between mb-4">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-pill badge-text fw-semibold"
+                  id="difficulty-badge">
+                  Intermediate
+                </span>
+                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-pill badge-text fw-semibold"
+                  id="category-badge">
+                  Asian
+                </span>
+              </div>
+              <h3 class="recipe-title fw-bold text-gray-900 mb-2" id="recipe-name">
+                Chicken Tikka Masala
+              </h3>
+              <p class="recipe-desc text-gray-600 mb-0" id="recipe-description">
+                Rich and creamy Indian curry with tender chicken pieces
+              </p>
+            </div>
+
+            <div class="order-first order-md-0 align-self-end align-self-md-center d-flex gap-2">
+              <button
+                class="icon-action-btn rounded-xl d-flex align-items-center justify-content-center border-0 transition">
+                <i class="fa-solid fa-bookmark"></i>
+              </button>
+              <button
+                class="icon-action-btn rounded-xl d-flex align-items-center justify-content-center border-0 transition">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Time Warning Alert -->
+          <div id="time-warning" class="time-warning-box p-3 rounded-3 mb-4">
+            <div class="d-flex align-items-center">
+              <i class="fa-solid fa-triangle-exclamation text-red-500 fs-5 me-3"></i>
+              <div>
+                <p class="fw-semibold text-red-800 warning-title mb-0">
+                  Extended Preparation Time
+                </p>
+                <p class="text-red-600 warning-subtitle mb-0">
+                  This recipe requires more than 45 minutes to prepare. Plan accordingly!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="border-bottom border-gray-200 mb-4 p-3">
+            <div class="row g-2 nav" role="tablist">
+              <div class="col-3">
+                <button
+                  class="tab-button active w-100 pb-2 fw-semibold d-flex align-items-center justify-content-center text-nowrap"
+                  data-bs-toggle="tab" data-bs-target="#ingredients-tab" data-tab="ingredients" type="button"
+                  role="tab">
+                  <i class="fa-solid fa-list-check me-1 me-md-2 flex-shrink-0"></i>
+                  <span class="text-truncate">Ingredients</span>
+                </button>
+              </div>
+              <div class="col-3">
+                <button
+                  class="tab-button w-100 pb-2 fw-semibold d-flex align-items-center justify-content-center text-nowrap"
+                  data-bs-toggle="tab" data-bs-target="#instructions-tab" data-tab="instructions" type="button"
+                  role="tab">
+                  <i class="fa-solid fa-book-open me-1 me-md-2 flex-shrink-0"></i>
+                  <span class="text-truncate">Instructions</span>
+                </button>
+              </div>
+              <div class="col-3">
+                <button
+                  class="tab-button w-100 pb-2 fw-semibold d-flex align-items-center justify-content-center text-nowrap"
+                  data-bs-toggle="tab" data-bs-target="#nutrition-tab" data-tab="nutrition" type="button" role="tab">
+                  <i class="fa-solid fa-chart-pie me-1 me-md-2 flex-shrink-0"></i>
+                  <span class="text-truncate">Nutrition</span>
+                </button>
+              </div>
+              <div class="col-3">
+                <button
+                  class="tab-button w-100 pb-2 fw-semibold d-flex align-items-center justify-content-center text-nowrap"
+                  data-bs-toggle="tab" data-bs-target="#tips-tab" data-tab="tips" type="button" role="tab">
+                  <i class="fa-solid fa-lightbulb me-1 me-md-2 flex-shrink-0"></i>
+                  <span class="text-truncate">Chef's Tips</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs Content -->
+          <div class="tab-content">
+            <!-- 1. Ingredients Tab -->
+            <div id="ingredients-tab" class="tab-content-pane tab-pane fade show active" role="tabpanel">
+              <div class="ingredients-gradient-box rounded-2xl p-4">
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-3" id="ingredients-list">
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      1</div>
+                    <span class="text-gray-700">600g chicken breast, cubed</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      2</div>
+                    <span class="text-gray-700">1 cup plain yogurt</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      3</div>
+                    <span class="text-gray-700">2 tablespoons tikka masala paste</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      4</div>
+                    <span class="text-gray-700">400ml coconut cream</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      5</div>
+                    <span class="text-gray-700">1 onion, diced</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      6</div>
+                    <span class="text-gray-700">4 cloves garlic, minced</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      7</div>
+                    <span class="text-gray-700">2 tablespoons ginger, grated</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      8</div>
+                    <span class="text-gray-700">400g canned tomatoes</span>
+                  </li>
+                  <li class="d-flex align-items-start">
+                    <div
+                      class="ingredient-num rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0">
+                      9</div>
+                    <span class="text-gray-700">Fresh cilantro for garnish</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 2. Instructions Tab -->
+            <div id="instructions-tab" class="tab-content-pane tab-pane fade" role="tabpanel">
+              <div class="d-flex flex-column gap-4" id="instructions-list">
+                <div class="d-flex align-items-start">
+                  <div
+                    class="instruction-num rounded-2xl d-flex align-items-center justify-content-center text-white fs-5 fw-bold me-3 flex-shrink-0">
+                    1</div>
+                  <div class="flex-grow-1 pt-2">
+                    <p class="text-gray-700 mb-0">Marinate chicken in half the yogurt and 1 tablespoon tikka paste for
+                      at least 30 minutes.</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start">
+                  <div
+                    class="instruction-num rounded-2xl d-flex align-items-center justify-content-center text-white fs-5 fw-bold me-3 flex-shrink-0">
+                    2</div>
+                  <div class="flex-grow-1 pt-2">
+                    <p class="text-gray-700 mb-0">Heat oil in a large pan, cook marinated chicken until browned. Remove
+                      and set aside.</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start">
+                  <div
+                    class="instruction-num rounded-2xl d-flex align-items-center justify-content-center text-white fs-5 fw-bold me-3 flex-shrink-0">
+                    3</div>
+                  <div class="flex-grow-1 pt-2">
+                    <p class="text-gray-700 mb-0">In the same pan, sauté onion until soft. Add garlic and ginger, cook
+                      for 1 minute.</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start">
+                  <div
+                    class="instruction-num rounded-2xl d-flex align-items-center justify-content-center text-white fs-5 fw-bold me-3 flex-shrink-0">
+                    4</div>
+                  <div class="flex-grow-1 pt-2">
+                    <p class="text-gray-700 mb-0">Add remaining tikka paste and canned tomatoes. Simmer for 10 minutes.
+                    </p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start">
+                  <div
+                    class="instruction-num rounded-2xl d-flex align-items-center justify-content-center text-white fs-5 fw-bold me-3 flex-shrink-0">
+                    5</div>
+                  <div class="flex-grow-1 pt-2">
+                    <p class="text-gray-700 mb-0">Stir in coconut cream and remaining yogurt. Add chicken back to the
+                      pan.</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start">
+                  <div
+                    class="instruction-num rounded-2xl d-flex align-items-center justify-content-center text-white fs-5 fw-bold me-3 flex-shrink-0">
+                    6</div>
+                  <div class="flex-grow-1 pt-2">
+                    <p class="text-gray-700 mb-0">Simmer for 15 minutes until sauce thickens. Garnish with cilantro and
+                      serve with rice.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Nutrition Tab (تم إضافة mx-0 لمنع السكرول بالجنب) -->
+            <div id="nutrition-tab" class="tab-content-pane tab-pane fade" role="tabpanel">
+              <div class="row g-3 mx-0">
+                <div class="col-12 col-md-6 px-2">
+                  <div class="d-flex align-items-center justify-content-between p-3 bg-gray-50 rounded-xl">
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="nutri-icon-box bg-orange-100 rounded-3 d-flex align-items-center justify-content-center me-3">
+                        <i class="fa-solid fa-fire text-orange-600"></i>
+                      </div>
+                      <span class="text-gray-700 fw-medium nutri-label">Calories</span>
+                    </div>
+                    <span class="fw-bold text-gray-900 nutri-val" id="calories-value">450 kcal</span>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 px-2">
+                  <div class="d-flex align-items-center justify-content-between p-3 bg-gray-50 rounded-xl">
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="nutri-icon-box bg-blue-100 rounded-3 d-flex align-items-center justify-content-center me-3">
+                        <i class="fa-solid fa-dumbbell text-blue-600"></i>
+                      </div>
+                      <span class="text-gray-700 fw-medium nutri-label">Protein</span>
+                    </div>
+                    <span class="fw-bold text-gray-900 nutri-val" id="protein-value">38g</span>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 px-2">
+                  <div class="d-flex align-items-center justify-content-between p-3 bg-gray-50 rounded-xl">
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="nutri-icon-box bg-yellow-100 rounded-3 d-flex align-items-center justify-content-center me-3">
+                        <i class="fa-solid fa-wheat-awn text-yellow-600"></i>
+                      </div>
+                      <span class="text-gray-700 fw-medium nutri-label">Carbohydrates</span>
+                    </div>
+                    <span class="fw-bold text-gray-900 nutri-val" id="carbs-value">24g</span>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 px-2">
+                  <div class="d-flex align-items-center justify-content-between p-3 bg-gray-50 rounded-xl">
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="nutri-icon-box bg-red-100 rounded-3 d-flex align-items-center justify-content-center me-3">
+                        <i class="fa-solid fa-droplet text-red-600"></i>
+                      </div>
+                      <span class="text-gray-700 fw-medium nutri-label">Fat</span>
+                    </div>
+                    <span class="fw-bold text-gray-900 nutri-val" id="fat-value">22g</span>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 px-2">
+                  <div class="d-flex align-items-center justify-content-between p-3 bg-gray-50 rounded-xl">
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="nutri-icon-box bg-green-100 rounded-3 d-flex align-items-center justify-content-center me-3">
+                        <i class="fa-solid fa-seedling text-green-600"></i>
+                      </div>
+                      <span class="text-gray-700 fw-medium nutri-label">Fiber</span>
+                    </div>
+                    <span class="fw-bold text-gray-900 nutri-val" id="fiber-value">4g</span>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 px-2">
+                  <div class="d-flex align-items-center justify-content-between p-3 bg-gray-50 rounded-xl">
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="nutri-icon-box bg-pink-100 rounded-3 d-flex align-items-center justify-content-center me-3">
+                        <i class="fa-solid fa-cube text-pink-600"></i>
+                      </div>
+                      <span class="text-gray-700 fw-medium nutri-label">Sodium</span>
+                    </div>
+                    <span class="fw-bold text-gray-900 nutri-val" id="sodium-value">760mg</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Chef's Tips Tab -->
+            <div id="tips-tab" class="tab-content-pane tab-pane fade" role="tabpanel">
+              <div class="d-flex flex-column gap-3" id="tips-list">
+                <div class="d-flex align-items-start p-3 tip-box rounded-xl">
+                  <i class="fa-solid fa-circle-check text-amber-600 fs-5 me-3 mt-1"></i>
+                  <p class="text-gray-700 mb-0">Marinate chicken overnight for deeper flavor</p>
+                </div>
+                <div class="d-flex align-items-start p-3 tip-box rounded-xl">
+                  <i class="fa-solid fa-circle-check text-amber-600 fs-5 me-3 mt-1"></i>
+                  <p class="text-gray-700 mb-0">Use full-fat coconut cream for richest sauce</p>
+                </div>
+                <div class="d-flex align-items-start p-3 tip-box rounded-xl">
+                  <i class="fa-solid fa-circle-check text-amber-600 fs-5 me-3 mt-1"></i>
+                  <p class="text-gray-700 mb-0">Adjust spice level by varying the tikka paste amount</p>
+                </div>
+                <div class="d-flex align-items-start p-3 tip-box rounded-xl">
+                  <i class="fa-solid fa-circle-check text-amber-600 fs-5 me-3 mt-1"></i>
+                  <p class="text-gray-700 mb-0">Serve with naan bread and basmati rice</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Try Another Recipe Button -->
+          <div class="d-flex align-items-center gap-3 mt-4 pt-4 border-top border-gray-200">
+            <button id="try-another-btn" onclick="changeRecipe()" class="try-another-btn text-white rounded-xl fw-semibold border-0">
+              <i class="fa-solid fa-rotate me-2"></i>Try Another Recipe
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="./js/bootstrap.bundle.min.js"></script>
+  <!-- Main JS -->
+  <script src="./js/main.js"></script>
+</body>
+
+</html>
